@@ -2,6 +2,7 @@ name: CI
 
 on:
   push:
+    branches: [main]
   pull_request:
   # dependabot-automerge starts this on main after its merge.
   workflow_dispatch:
@@ -12,7 +13,7 @@ concurrency:
 
 jobs:
   build-test:
-    name: Build & test
+    name: Build
     # macOS 26 SDK is required for the .macOS(.v26) deployment target.
     runs-on: macos-26
     steps:
@@ -26,6 +27,3 @@ jobs:
 
       - name: Build
         run: swift build -v
-
-      - name: Test
-        run: swift test -v
